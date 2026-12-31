@@ -35,7 +35,7 @@
     --text: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 76px; overflow-anchor: none; -webkit-text-size-adjust: 100%; }
+  html { color-scheme: only light; scroll-behavior: smooth; scroll-padding-top: 76px; overflow-anchor: none; -webkit-text-size-adjust: 100%; }
   body {
     background: var(--paper); color: var(--ink);
     font: 400 16px/1.75 var(--text);
@@ -113,8 +113,10 @@
   .when { font: 400 16px/27px var(--title); letter-spacing: -.01em; color: var(--ink); }
   .row h3, .line h3 { font-size: 16.5px; line-height: 27px; font-weight: 700; letter-spacing: -.015em; }
   .row h3 { justify-self: start; text-decoration-line: underline; text-decoration-color: var(--thread); text-decoration-thickness: 1px; text-underline-offset: 6px; }
-  .row > summary:hover h3 { color: var(--red); text-decoration-color: currentColor; }
-  .row > summary:hover::after { border-color: var(--red); }
+  @media (hover: hover) {
+    .row > summary:hover h3 { color: var(--red); text-decoration-color: currentColor; }
+    .row > summary:hover::after { border-color: var(--red); }
+  }
   .note { font-size: 15px; line-height: 27px; color: var(--soft); text-wrap: pretty; }
   .inside { display: grid; grid-template-columns: minmax(0, 1fr) var(--pic); gap: 16px 24px; padding: 6px 0 32px calc(var(--when) + 24px); }
   .inside.wide { grid-template-columns: minmax(0, 702px); }
@@ -165,7 +167,7 @@
   .step-name span { font-size: 27px; line-height: 1; color: var(--red); }
   .step p + p, .step p + ol, .step ol + p, .step ul + p, .step p + ul { margin-top: 12px; }
   .file { display: flex; align-items: flex-start; gap: 22px; }
-  .file figure { flex: none; width: 112px; text-align: center; padding-top: 5px; }
+  .file figure { flex: none; width: min-content; min-width: 112px; text-align: center; padding-top: 5px; }
   .file figure img { width: 56px; margin: 0 auto 6px; }
   .file figcaption { font-size: 13.5px; line-height: 1.5; white-space: nowrap; }
 
@@ -175,8 +177,10 @@
   .stuck summary::-webkit-details-marker { display: none; }
   .stuck summary::after { content: ''; flex: none; width: 7px; height: 7px; margin: 0 6px 0 auto; border: solid #55534e; border-width: 0 1.6px 1.6px 0; transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
   .stuck details[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
-  .stuck summary:hover { color: var(--red); }
-  .stuck summary:hover::after { border-color: var(--red); }
+  @media (hover: hover) {
+    .stuck summary:hover { color: var(--red); }
+    .stuck summary:hover::after { border-color: var(--red); }
+  }
   .stuck summary img { flex: none; width: 84px; border-radius: 4px; box-shadow: 0 0 0 1px var(--line); }
   .more { padding: 4px 0 26px; font-size: 15.5px; }
   .more ol, .more ul { padding-left: 24px; }
@@ -192,6 +196,7 @@
 
   /* 안내 그림을 눌렀을 때: 화면을 덮고 크게. 휴대폰에서는 손가락으로 밀어 가며 본다 */
   .big { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 62px 0 40px; overflow: auto; overscroll-behavior: contain; background: var(--paper); cursor: zoom-out; }
+  .big:not([open]) { display: none; }
   .big img { width: clamp(900px, 96vw, 1350px); max-width: none; margin: 0 auto; }
   .big button { position: fixed; top: 12px; right: 16px; font: 700 15px/1.6 var(--text); color: var(--red); background: var(--paper); border: 1px solid var(--red); border-radius: 6px; padding: 6px 18px; cursor: pointer; }
   .more h4 { font: 700 18px/1.5 var(--title); letter-spacing: -.015em; margin: 34px 0 10px; padding-top: 24px; border-top: 1px dashed #d8d4c9; }
@@ -249,7 +254,7 @@
     .step { row-gap: 8px; padding: 22px 0; }
     .step-name { grid-template-columns: 28px 1fr; }
     .file { display: flow-root; }
-    .file figure { float: left; width: 100px; margin-right: 14px; }
+    .file figure { float: left; width: min-content; min-width: 100px; margin-right: 14px; }
     .file figure img { width: 48px; }
     .file figcaption { font-size: 12.5px; }
     .stuck summary { gap: 13px; }
@@ -553,7 +558,7 @@
             <p>위젯을 처음 켜면 화면 오른쪽 아래에 ‘구글 계정 연결’ 창이 나와 차례로 알려 줍니다. 계정마다 한 번만 하면 되고, 10분쯤 걸립니다. 연결하고 나면 컴퓨터를 켤 때 위젯도 함께 켜집니다.</p>
             <p>휴대폰에서 이 페이지를 열어 두고 보면서 하면 쉽습니다.</p>
             <div class="stuck">
-              <details>
+              <details id="connect">
                 <summary><img src="pictures/window-connect.png" width="240" height="205" alt="">그림으로 보며 따라 하기</summary>
                 <div class="more">
                   <p>세 단계를 그림의 빨간 번호대로 따라 하면 됩니다. 그림을 누르면 크게 보입니다. 연결 창을 닫았으면 위젯의 ‘구글 계정 연결’을 누르세요.</p>
@@ -648,6 +653,11 @@
   // 이 페이지의 주소. 주소가 바뀌면 여기와 맨 위의 og:url, og:image, canonical을 함께 고친다.
   const ADDRESS = 'https://gyomusil-calendar.github.io/';
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // 버릇처럼 두 번 눌러도 한 번만 누른 것으로 한다.
+  addEventListener('click', event => {
+    if (event.detail > 1 && event.target.closest('summary, button, [data-download], .big')) { event.preventDefault(); event.stopPropagation(); }
+  }, true);
   const wait = ms => new Promise(done => setTimeout(done, ms));
 
   // 윈도우가 아닌 곳(휴대폰, 태블릿 등)에서 열면 안내 한 줄을 보인다.
@@ -698,8 +708,14 @@
     const start = document.querySelector('#start'), started = start.querySelector('.started');
     started.textContent = tie(WINDOWS ? '받기 시작했습니다. 받다가 경고가 나오면 아래 1번의 ‘크롬이나 엣지가 막으면’을 누르세요. 다 받으면 계속 둘 곳(예: 문서 폴더)으로 옮긴 다음, 2번처럼 켜세요.' : `이 파일은 윈도우 컴퓨터에서만 켤 수 있습니다. 컴퓨터에서 ${SHORT}를 여세요.`);
     started.classList.add('on');
-    await wait(500); start.scrollIntoView();
+    await wait(500); start.scrollIntoView(); started.tabIndex = -1; started.focus({ preventScroll: true });
   }));
+
+  // 글자를 키워서 위쪽 메뉴가 두 줄이 되어도, 옮겨 간 곳이 메뉴에 가리지 않게 한다.
+  if ('ResizeObserver' in window) {
+    const nav = document.querySelector('.topnav');
+    new ResizeObserver(() => { document.documentElement.style.scrollPaddingTop = nav.offsetHeight + 14 + 'px'; }).observe(nav);
+  }
 
   // 큰 ‘다운로드’가 보이는 동안에는 메뉴의 ‘다운로드’를 숨겨서, 화면에 늘 하나만 보이게 한다.
   if ('IntersectionObserver' in window) {
@@ -754,7 +770,8 @@
 
     const spot = ([day, week]) => [LEFT[day] + 2 - 417, WEEKS[week].free[day] - 474];
     const name = () => { chip.setAttribute('aria-valuenow', at[0] + at[1] * 7 + 1); chip.setAttribute('aria-valuetext', WEEKS[at[1]].name[at[0]]); };
-    const place = ([x, y]) => { chip.style.transform = `translate(${x}px, ${y}px)`; };
+    let now = [0, 0];
+    const place = ([x, y]) => { now = [x, y]; chip.style.transform = `translate(${x}px, ${y}px)`; };
     const rest = () => { place(spot(at)); name(); box.classList.toggle('busy', same(at, [2, 0])); };
     const seen = day => { const v = svg.viewBox.baseVal; return LEFT[day] >= v.x && LEFT[day] + 94 <= v.x + v.width; };   // 휴대폰에서는 나흘만 보인다
     const cellAt = (x, y) => {
@@ -792,7 +809,7 @@
     chip.addEventListener('pointerdown', event => {
       if (event.button) return;
       touched = true; box.classList.remove('playing');
-      const [x, y] = point(event), [left, top] = spot(at);
+      const [x, y] = point(event), [left, top] = now;
       held = [x - left, y - top]; lift(); chip.setPointerCapture(event.pointerId);
     });
     chip.addEventListener('touchstart', event => event.preventDefault(), { passive: false });
@@ -804,7 +821,7 @@
       if (!step) return;
       event.preventDefault(); touched = true; held = null; box.classList.remove('playing');
       const next = at[0] + at[1] * 7 + step;
-      if (next < 0 || next > 13 || !seen(next % 7)) return;
+      if (next < 0 || next > 13 || !seen(next % 7)) { show(null); drop(); return; }
       show([next % 7, Math.floor(next / 7)]); drop();
     });
 
