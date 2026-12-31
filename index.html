@@ -76,6 +76,7 @@
   .intro .download { margin-top: 28px; }
   .small-note { font-size: 14.5px; line-height: 1.7; color: var(--soft); margin-top: 14px; text-wrap: balance; }
   .version { margin-top: 12px; }
+  .version time { white-space: nowrap; }
   .version + .small-note { margin-top: 2px; }
   /* 휴대폰처럼 윈도우가 아닌 곳에서 열었을 때만 보이는 글 */
   .elsewhere { display: none; max-width: 26em; margin: 20px auto 0; padding: 14px 18px 15px; font-size: 15px; line-height: 1.65; background: var(--cream); border: 1px solid var(--cream-line); border-radius: 8px; }
@@ -302,7 +303,7 @@
     <p class="elsewhere">윈도우 컴퓨터에서만 켤 수 있습니다.<br>컴퓨터의 인터넷 주소창에 이 주소를 적으세요.<b data-address></b><button type="button" class="text-button" data-copy>이 페이지 주소 복사</button></p>
     <a class="download" data-download href="https://github.com/jerry5026-dotcom/desktop-calendar/releases/latest/download/DesktopCalendar.exe">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.500 10l5.500 5.500 5.500-5.500M4 20.500h16"/></svg>다운로드</a>
-    <p class="small-note version">최신 버전 <span data-version>1.2.0</span> (<time data-date datetime="2026-12-31">2026년 12월 31일</time>)</p>
+    <p class="small-note version">최신 버전 <span data-version>1.2.0</span> (<time data-date datetime="2026-12-31">2026. 12. 31.</time>)</p>
     <p class="small-note">윈도우 컴퓨터에서 무료로 씁니다. <span class="nowrap">처음 한 번은 구글 계정 연결에 10분쯤 걸립니다.</span></p>
   </header>
 
@@ -741,7 +742,7 @@
   fetch('https://api.github.com/repos/jerry5026-dotcom/desktop-calendar/releases/latest').then(answer => answer.json()).then(latest => {
     const version = /^v(\d+(?:\.\d+)+)$/.exec(latest.tag_name)[1], when = new Date(latest.published_at);
     const say = (locale, options) => new Intl.DateTimeFormat(locale, { ...options, timeZone: 'Asia/Seoul' }).format(when);
-    const day = say('ko-KR', { dateStyle: 'long' }), date = document.querySelector('[data-date]');
+    const day = say('ko-KR', { dateStyle: 'medium' }), date = document.querySelector('[data-date]');
     document.querySelector('[data-version]').textContent = version;
     date.textContent = day; date.dateTime = say('sv-SE', { dateStyle: 'short' });
   }).catch(() => {});
