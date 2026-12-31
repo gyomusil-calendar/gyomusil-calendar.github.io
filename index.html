@@ -35,7 +35,7 @@
     --text: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { color-scheme: only light; scroll-behavior: smooth; scroll-padding-top: 76px; overflow-anchor: none; -webkit-text-size-adjust: 100%; }
+  html { color-scheme: only light; scroll-padding-top: 76px; overflow-anchor: none; -webkit-text-size-adjust: 100%; }
   body {
     background: var(--paper); color: var(--ink);
     font: 400 16px/1.75 var(--text);
@@ -89,6 +89,7 @@
   .elsewhere { display: none; max-width: 26em; margin: 20px auto 0; padding: 14px 18px 15px; font-size: 15px; line-height: 1.65; background: var(--cream); border: 1px solid var(--cream-line); border-radius: 8px; }
   .not-windows .elsewhere { display: block; }
   .elsewhere b { display: block; font-size: 18px; letter-spacing: .01em; color: var(--red); margin: 6px 0 2px; overflow-wrap: anywhere; }
+  .elsewhere b span { display: inline-block; max-width: 100%; }
   .text-button { font: inherit; color: var(--ink); background: none; border: 0; cursor: pointer; padding: 3px 1px; margin: -3px 0; text-decoration-line: underline; text-decoration-color: var(--thread); text-decoration-thickness: 1px; text-underline-offset: 5px; }
   .text-button:hover { color: var(--red); text-decoration-color: currentColor; }
 
@@ -287,8 +288,10 @@
     .actions { gap: 8px; }
     .button { padding-left: 18px; padding-right: 18px; }
   }
+  @media (prefers-reduced-motion: no-preference) {
+    html.opened { scroll-behavior: smooth; }      /* 다 열린 뒤에 스크립트가 붙인다 */
+  }
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
   }
 </style>
@@ -704,7 +707,7 @@
 
   // 주소를 적어 두는 곳과 주소 복사
   const SHORT = ADDRESS.replace('https://', '').replace(/\/$/, '');
-  document.querySelector('[data-address]').textContent = SHORT;
+  document.querySelector('[data-address]').innerHTML = SHORT.replace(/[^.]+|\..+/g, '<span>$&</span>');      // 좁은 화면에서는 ‘.github.io’ 앞에서만 줄이 바뀌게 두 토막으로
   document.querySelectorAll('[data-copy]').forEach(button => {
     const text = button.textContent;
     button.addEventListener('click', async () => {
@@ -766,6 +769,17 @@
     const nav = document.querySelector('.topnav'), small = nav.querySelectorAll('.later'), pair = document.querySelector('.actions');
     const look = () => { const { top, bottom } = pair.getBoundingClientRect(), off = bottom > nav.getBoundingClientRect().bottom && top < innerHeight; small.forEach(link => link.classList.toggle('off', off)); };
     look(); addEventListener('scroll', look, { passive: true }); addEventListener('resize', look);
+
+    // 글꼴이 늦게 오면 글의 줄 수가 바뀌어 자리가 밀린다. 다 온 뒤에 메뉴를 다시 보고,
+    // 주소 끝에 #run처럼 자리가 적혀 있었으면 한 번 더 맞춘다. 그사이 화면을 움직였으면 그대로 둔다.
+    const [visit] = performance.getEntriesByType('navigation'), place = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    let moved = !visit || visit.type !== 'navigate';                                   // 새로 고침이나 뒤로 가기로 왔을 때도 그대로
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(name => addEventListener(name, () => { moved = true; }, { once: true, passive: true }));
+    addEventListener('load', async () => {
+      await document.fonts.ready;
+      if (place && !moved) place.scrollIntoView();
+      look(); document.documentElement.classList.add('opened');
+    });
   }
 
   // 안내 그림을 누르면 크게 보인다. 다시 누르거나 ‘닫기’, Esc를 누르면 닫힌다.
