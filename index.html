@@ -54,11 +54,12 @@
   .topnav-inner { max-width: 980px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; }
   .brand { font: 700 15px/1.6 var(--title); letter-spacing: -.01em; color: var(--ink); text-decoration: none; white-space: nowrap; padding: 4px 0; }
   .brand::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--red); vertical-align: middle; }
-  .topnav-links { display: flex; gap: 4px; margin-right: -12px; }
+  .topnav-links { display: flex; gap: 4px; margin: 0 -12px; }
   .topnav-links a { font-size: 14px; line-height: 22px; color: #4b4a47; text-decoration: none; padding: 6px 12px; border-radius: 4px; white-space: nowrap; }
   .topnav-links a:hover { background: var(--cream); color: var(--red); }
-  .topnav-links .get { color: var(--red); font-weight: 700; animation: come .25s; }
-  .topnav-links .get.off { display: none; }      /* 큰 ‘다운로드’가 보이는 동안 */
+  .topnav-links .later { animation: come .25s; }
+  .topnav-links .get { color: var(--red); font-weight: 700; }
+  .topnav-links .later.off { display: none; }      /* 맨 위의 단추 한 쌍이 보이는 동안 */
   /* 메뉴의 ‘다운로드’를 누르면 맨 위로 간다. 화면이 낮아서 큰 단추가 가려질 때만 그 단추가 보일 만큼 내려간다. */
   #download { scroll-margin-top: max(0px, 100vh - 200px); scroll-margin-top: max(0px, 100svh - 200px); }
   @keyframes come { from { opacity: 0; } }
@@ -70,12 +71,16 @@
   .intro h1 span { color: var(--red); }
   .intro .lead { font-size: 17px; color: #3f3e3b; max-width: 32em; margin: 0 auto; text-wrap: balance; }
 
-  .download { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-width: 232px; padding: 15px 36px 16px; font: 700 19px/1.5 var(--text); letter-spacing: -.01em; color: #fff; background: var(--red); border-radius: 8px; text-decoration: none; transition: background .15s; }
-  .download:hover { background: var(--red-deep); }
-  .download:active { transform: translateY(1px); }
-  .download:focus-visible { border-radius: 10px; }
-  .download svg { width: 21px; height: 21px; flex: none; }
-  .intro .download { margin-top: 28px; }
+  /* 단추 한 쌍. 너비를 따로 정하지 않아서 글자에 맞게 정해진다 */
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 28px; }
+  .button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 11px 26px 12px; font: 700 18px/1.5 var(--text); letter-spacing: -.01em; white-space: nowrap; border: 1px solid; border-radius: 8px; text-decoration: none; transition: background .15s; }
+  .button:active { transform: translateY(1px); }
+  .button:focus-visible { border-radius: 10px; }
+  .button svg { position: relative; top: 1px; width: 19px; height: 19px; margin-left: -2px; flex: none; }      /* 1px 내려야 글자와 가운데가 맞는다 */
+  .download { color: #fff; background: var(--red); border-color: var(--red); }
+  .download:hover { background: var(--red-deep); border-color: var(--red-deep); }
+  .voice-button { color: var(--ink); border-color: var(--ink); }
+  .voice-button:hover { background: var(--cream); }
   .small-note { font-size: 14.5px; line-height: 1.7; color: var(--soft); margin-top: 14px; text-wrap: balance; }
   .version { margin-top: 12px; }
   .version time { white-space: nowrap; }
@@ -214,13 +219,6 @@
   .started.on { display: block; }
   .notice .started { grid-column: 1 / -1; margin: 0 0 26px; background: #fff; }
 
-  .voice { margin-top: 30px; }
-  .voice .container { display: grid; grid-template-columns: var(--when) minmax(0, 1fr); column-gap: 24px; }
-  .voice .container::before { content: ''; grid-column: 1 / -1; border-top: 1px solid var(--ink); margin-bottom: 28px; }
-  .voice h2 { font: 700 18.5px/1.6 var(--title); letter-spacing: -.02em; }
-  .voice p { text-wrap: pretty; }
-  .voice-button { display: inline-block; margin-top: 16px; padding: 10px 24px 11px; font-weight: 700; color: var(--ink); border: 1px solid var(--ink); border-radius: 8px; text-decoration: none; }
-  .voice-button:hover { background: var(--cream); }
   .foot { margin-top: 44px; border-top: 1px solid var(--line); padding: 22px 24px 38px; text-align: center; font-size: 14px; color: var(--soft); }
 
   @media (max-width: 960px) {
@@ -235,21 +233,18 @@
     .container, .topnav-inner { padding-left: 20px; padding-right: 20px; }
     .topnav-inner { padding-top: 7px; padding-bottom: 7px; gap: 0 8px; }
     .brand { font-size: 13.5px; }
-    .topnav-links { gap: 0; margin-right: -8px; }
+    .topnav-links { gap: 0; margin: 0 -8px; }
     .topnav-links a { padding: 8px 8px; font-size: 13.5px; }
     .intro { padding-top: 34px; padding-bottom: 30px; }
     .mark { font-size: 12.5px; padding: 5px 11px; margin-bottom: 16px; }
     .intro .lead { font-size: 16px; }
-    .intro .download { margin-top: 22px; width: 100%; max-width: 340px; }
+    .actions { margin-top: 22px; }
     .show { padding: 0 12px; }
     .show-frame { border-radius: 10px; }
     .designs { margin-top: 14px; gap: 0; }
     .designs legend { width: 100%; margin: 0 0 2px; font-size: 14.5px; }
     .designs label { padding: 8px 8px; font-size: 14.5px; gap: 5px; }
     .show-caption { padding: 0 12px; }
-    .voice .container { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
-    .voice .container::before { margin-bottom: 14px; }
-    .voice-button { display: block; max-width: 340px; margin-inline: auto; text-align: center; }
     .section { padding-top: 46px; }
     .section h2 { font-size: 23px; }
     .step, .notice .container { grid-template-columns: minmax(0, 1fr); }
@@ -276,6 +271,22 @@
     .stuck summary img { width: 80px; }
     .foot { margin-top: 34px; }
   }
+  @media (max-width: 411px) {
+    .rest { display: none; }      /* 메뉴에 ‘의견’만 */
+  }
+  @media (max-width: 374px) {
+    .topnav-links { margin: 0 -6px; }
+    .topnav-links a { padding: 8px 6px; }
+  }
+  @media (max-width: 351px) {
+    .topnav-links { margin: 0 -5px; }
+    .topnav-links a { padding: 8px 5px; }
+  }
+  @media (max-width: 342px) {
+    .topnav-links .later:not(.get) { display: none; }
+    .actions { gap: 8px; }
+    .button { padding-left: 18px; padding-right: 18px; }
+  }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
@@ -290,7 +301,8 @@
     <div class="topnav-links">
       <a href="#features">기능</a>
       <a href="#run">실행 방법</a>
-      <a class="get" href="#download">다운로드</a>
+      <a class="later" href="https://forms.gle/RVU1PtrWBqv8wSCN9" target="_blank" rel="noopener" aria-label="의견 남기기">의견<span class="rest"> 남기기</span></a>
+      <a class="later get" href="#download">다운로드</a>
     </div>
   </div>
 </nav>
@@ -303,8 +315,11 @@
     <h1>바탕화면 <span>캘린더</span></h1>
     <p class="lead">구글 캘린더의 일정과 할 일을 윈도우 바탕화면에서 관리할 수 있는 위젯입니다.(별도 설치 X)</p>
     <p class="elsewhere">윈도우 컴퓨터에서만 켤 수 있습니다.<br>컴퓨터의 인터넷 주소창에 이 주소를 적으세요.<b data-address></b><button type="button" class="text-button" data-copy>이 페이지 주소 복사</button></p>
-    <a class="download" id="download" data-download href="https://github.com/jerry5026-dotcom/desktop-calendar/releases/latest/download/DesktopCalendar.exe">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.500 10l5.500 5.500 5.500-5.500M4 20.500h16"/></svg>다운로드</a>
+    <div class="actions">
+      <a class="button download" id="download" data-download href="https://github.com/jerry5026-dotcom/desktop-calendar/releases/latest/download/DesktopCalendar.exe">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.500 10l5.500 5.500 5.500-5.500M4 20.500h16"/></svg>다운로드</a>
+      <a class="button voice-button" href="https://forms.gle/RVU1PtrWBqv8wSCN9" target="_blank" rel="noopener">의견 남기기</a>
+    </div>
     <p class="small-note version">최신 버전 <span data-version>1.2.0</span> (<time data-date datetime="2026-12-31">2026. 12. 31.</time>)</p>
     <p class="small-note">윈도우 컴퓨터에서 무료로 씁니다. <span class="nowrap">처음 한 번은 구글 계정 연결에 10분쯤 걸립니다.</span></p>
   </header>
@@ -661,16 +676,6 @@
     </div>
   </section>
 
-  <!-- 의견 남기기: 구글 설문 -->
-  <section class="voice" id="voice">
-    <div class="container">
-      <h2>의견 남기기</h2>
-      <div>
-        <p>막히는 곳, 잘못된 곳, 있으면 좋을 기능을 적어 주세요. 질문은 세 개이고, 로그인은 필요 없습니다.</p>
-        <a class="voice-button" href="https://forms.gle/RVU1PtrWBqv8wSCN9" target="_blank" rel="noopener">의견 적으러 가기</a>
-      </div>
-    </div>
-  </section>
 
 </main>
 
@@ -755,11 +760,11 @@
     new ResizeObserver(() => { document.documentElement.style.scrollPaddingTop = nav.offsetHeight + 14 + 'px'; }).observe(nav);
   }
 
-  // 큰 ‘다운로드’가 보이는 동안에는 메뉴의 ‘다운로드’를 숨겨서, 화면에 늘 하나만 보이게 한다.
+  // 맨 위의 단추 한 쌍이 보이는 동안에는 메뉴의 ‘의견 남기기’와 ‘다운로드’를 숨겨서, 화면에 늘 하나씩만 보이게 한다.
   // 글자를 키워 메뉴가 두 줄이 되어도 깜빡이지 않게, 메뉴의 실제 아래 끝과 견준다.
   {
-    const nav = document.querySelector('.topnav'), small = nav.querySelector('.get'), large = document.querySelector('#download');
-    const look = () => { const { top, bottom } = large.getBoundingClientRect(); small.classList.toggle('off', bottom > nav.getBoundingClientRect().bottom && top < innerHeight); };
+    const nav = document.querySelector('.topnav'), small = nav.querySelectorAll('.later'), pair = document.querySelector('.actions');
+    const look = () => { const { top, bottom } = pair.getBoundingClientRect(), off = bottom > nav.getBoundingClientRect().bottom && top < innerHeight; small.forEach(link => link.classList.toggle('off', off)); };
     look(); addEventListener('scroll', look, { passive: true }); addEventListener('resize', look);
   }
 
