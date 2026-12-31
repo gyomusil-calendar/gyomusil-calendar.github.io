@@ -59,6 +59,8 @@
   .topnav-links a:hover { background: var(--cream); color: var(--red); }
   .topnav-links .get { color: var(--red); font-weight: 700; animation: come .25s; }
   .topnav-links .get.off { display: none; }      /* 큰 ‘다운로드’가 보이는 동안 */
+  /* 메뉴의 ‘다운로드’를 누르면 맨 위로 간다. 화면이 낮아서 큰 단추가 가려질 때만 그 단추가 보일 만큼 내려간다. */
+  #download { scroll-margin-top: max(0px, 100vh - 200px); scroll-margin-top: max(0px, 100svh - 200px); }
   @keyframes come { from { opacity: 0; } }
 
   /* 머리말 */
@@ -288,7 +290,7 @@
     <div class="topnav-links">
       <a href="#features">기능</a>
       <a href="#run">실행 방법</a>
-      <a class="get" data-download href="https://github.com/jerry5026-dotcom/desktop-calendar/releases/latest/download/DesktopCalendar.exe">다운로드</a>
+      <a class="get" href="#download">다운로드</a>
     </div>
   </div>
 </nav>
@@ -301,7 +303,7 @@
     <h1>바탕화면 <span>캘린더</span></h1>
     <p class="lead">구글 캘린더의 일정과 할 일을 윈도우 바탕화면에서 관리할 수 있는 위젯입니다.(별도 설치 X)</p>
     <p class="elsewhere">윈도우 컴퓨터에서만 켤 수 있습니다.<br>컴퓨터의 인터넷 주소창에 이 주소를 적으세요.<b data-address></b><button type="button" class="text-button" data-copy>이 페이지 주소 복사</button></p>
-    <a class="download" data-download href="https://github.com/jerry5026-dotcom/desktop-calendar/releases/latest/download/DesktopCalendar.exe">
+    <a class="download" id="download" data-download href="https://github.com/jerry5026-dotcom/desktop-calendar/releases/latest/download/DesktopCalendar.exe">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.500 10l5.500 5.500 5.500-5.500M4 20.500h16"/></svg>다운로드</a>
     <p class="small-note version">최신 버전 <span data-version>1.2.0</span> (<time data-date datetime="2026-12-31">2026. 12. 31.</time>)</p>
     <p class="small-note">윈도우 컴퓨터에서 무료로 씁니다. <span class="nowrap">처음 한 번은 구글 계정 연결에 10분쯤 걸립니다.</span></p>
@@ -463,7 +465,7 @@
         <div class="step">
           <h3 class="step-name"><span>1</span>다운로드</h3>
           <div>
-            <p>화면 맨 위의 ‘다운로드’를 누르면 DesktopCalendar 파일을 받습니다. 받은 파일은 ‘다운로드’ 폴더에 있습니다. 계속 둘 <span class="nowrap">곳(예: 문서 폴더)으로</span> 옮기세요.</p>
+            <p>이 페이지 맨 위의 빨간 ‘다운로드’ 단추를 누르면 DesktopCalendar 파일을 받습니다. 받은 파일은 ‘다운로드’ 폴더에 있습니다. 계속 둘 <span class="nowrap">곳(예: 문서 폴더)으로</span> 옮기세요.</p>
             <div class="stuck">
               <details>
                 <summary>크롬이나 엣지가 막으면</summary>
@@ -683,7 +685,7 @@
 
   // 버릇처럼 두 번 눌러도 한 번만 누른 것으로 한다.
   addEventListener('click', event => {
-    if (event.detail > 1 && event.target.closest('summary, button, a[target], [data-download], .big')) { event.preventDefault(); event.stopPropagation(); }
+    if (event.detail > 1 && event.target.closest('summary, button, a[target], .topnav a, [data-download], .big')) { event.preventDefault(); event.stopPropagation(); }
   }, true);
   const wait = ms => new Promise(done => setTimeout(done, ms));
 
@@ -754,10 +756,11 @@
   }
 
   // 큰 ‘다운로드’가 보이는 동안에는 메뉴의 ‘다운로드’를 숨겨서, 화면에 늘 하나만 보이게 한다.
-  if ('IntersectionObserver' in window) {
-    const small = document.querySelector('.topnav .get');
-    small.classList.add('off');
-    new IntersectionObserver(([large]) => small.classList.toggle('off', large.isIntersecting), { rootMargin: '-60px 0px 0px' }).observe(document.querySelector('.intro .download'));
+  // 글자를 키워 메뉴가 두 줄이 되어도 깜빡이지 않게, 메뉴의 실제 아래 끝과 견준다.
+  {
+    const nav = document.querySelector('.topnav'), small = nav.querySelector('.get'), large = document.querySelector('#download');
+    const look = () => { const { top, bottom } = large.getBoundingClientRect(); small.classList.toggle('off', bottom > nav.getBoundingClientRect().bottom && top < innerHeight); };
+    look(); addEventListener('scroll', look, { passive: true }); addEventListener('resize', look);
   }
 
   // 안내 그림을 누르면 크게 보인다. 다시 누르거나 ‘닫기’, Esc를 누르면 닫힌다.
