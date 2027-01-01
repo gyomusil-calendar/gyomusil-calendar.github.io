@@ -60,8 +60,8 @@
   .topnav-links .later { animation: come .25s; }
   .topnav-links .get { color: var(--red); font-weight: 700; }
   .topnav-links .later.off { display: none; }      /* 맨 위의 단추 한 쌍이 보이는 동안 */
-  /* 메뉴의 ‘다운로드’를 누르면 맨 위로 간다. 화면이 낮아서 큰 단추가 가려질 때만 그 단추가 보일 만큼 내려간다. */
-  #download { scroll-margin-top: max(0px, 100vh - 200px); scroll-margin-top: max(0px, 100svh - 200px); }
+  /* 메뉴의 ‘의견 남기기’나 ‘다운로드’를 누르면 맨 위로 간다. 화면이 낮아서 큰 단추가 가려질 때만 그 단추가 보일 만큼 내려간다. */
+  #download, #voice { scroll-margin-top: max(0px, 100vh - 200px); scroll-margin-top: max(0px, 100svh - 200px); }
   @keyframes come { from { opacity: 0; } }
 
   /* 머리말 */
@@ -304,7 +304,7 @@
     <div class="topnav-links">
       <a href="#features">기능</a>
       <a href="#run">실행 방법</a>
-      <a class="later" href="https://forms.gle/RVU1PtrWBqv8wSCN9" target="_blank" rel="noopener" aria-label="의견 남기기">의견<span class="rest"> 남기기</span></a>
+      <a class="later" href="#voice" aria-label="의견 남기기">의견<span class="rest"> 남기기</span></a>
       <a class="later get" href="#download">다운로드</a>
     </div>
   </div>
@@ -322,7 +322,7 @@
     <div class="actions">
       <a class="button download" id="download" data-download href="https://github.com/jerry5026-dotcom/desktop-calendar/releases/latest/download/DesktopCalendar.exe">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.500 10l5.500 5.500 5.500-5.500M4 20.500h16"/></svg>다운로드</a>
-      <a class="button voice-button" href="https://forms.gle/RVU1PtrWBqv8wSCN9" target="_blank" rel="noopener">의견 남기기</a>
+      <a class="button voice-button" id="voice" href="https://forms.gle/RVU1PtrWBqv8wSCN9" target="_blank" rel="noopener">의견 남기기</a>
     </div>
     <p class="small-note version">최신 버전 <span data-version>1.2.0</span> (<time data-date datetime="2026-12-31">2026. 12. 31.</time>)</p>
     <p class="small-note">윈도우 컴퓨터에서 무료로 씁니다.</p>
