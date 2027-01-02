@@ -54,6 +54,11 @@
   .topnav-inner { max-width: 980px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; }
   .brand { font: 700 15px/1.6 var(--title); letter-spacing: -.01em; color: var(--ink); text-decoration: none; white-space: nowrap; padding: 4px 0; }
   .brand::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--red); vertical-align: middle; }
+  /* 내리면 만든 곳의 이름이 이 페이지의 이름으로 바뀐다. 누르면 맨 위로 간다. */
+  .up, .topnav.down .maker { display: none; }
+  .topnav.down .up { display: inline; animation: come .25s; }
+  .up::before { content: none; }
+  .up svg { width: 11px; height: 12px; margin-right: 4px; color: var(--red); vertical-align: -1px; }
   .topnav-links { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 -12px; }
   .topnav-links a { font-size: 14px; line-height: 22px; color: #4b4a47; text-decoration: none; padding: 6px 12px; border-radius: 4px; white-space: nowrap; }
   .topnav-links a:hover { background: var(--cream); color: var(--red); }
@@ -235,7 +240,7 @@
     body { font-size: 16px; }
     .container, .topnav-inner { padding-left: 20px; padding-right: 20px; }
     .topnav-inner { padding-top: 7px; padding-bottom: 7px; gap: 0 8px; }
-    .brand { font-size: 13.5px; }
+    .brand { font-size: 13.5px; padding: 8px 0; }
     .topnav-links { gap: 0; margin: 0 -8px; }
     .topnav-links a { padding: 8px 8px; font-size: 13.5px; }
     .intro { padding-top: 34px; padding-bottom: 30px; }
@@ -300,7 +305,8 @@
 
 <nav class="topnav" aria-label="메뉴">
   <div class="topnav-inner">
-    <a class="brand" href="https://jerry5026-dotcom.github.io/">교무실 옆 작업실</a>
+    <a class="brand maker" href="https://jerry5026-dotcom.github.io/">교무실 옆 작업실</a>
+    <a class="brand up" href="#top" aria-label="바탕화면 캘린더, 맨 위로"><svg viewBox="0 0 11 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.500 11V1.500M1.500 5.500l4-4 4 4"/></svg>바탕화면 캘린더</a>
     <div class="topnav-links">
       <a href="#features">기능</a>
       <a href="#run">실행 방법</a>
@@ -765,7 +771,16 @@
   // 글자를 키워 메뉴가 두 줄이 되어도 깜빡이지 않게, 메뉴의 실제 아래 끝과 견준다.
   {
     const nav = document.querySelector('.topnav'), small = nav.querySelectorAll('.later'), pair = document.querySelector('.actions');
-    const look = () => { const { top, bottom } = pair.getBoundingClientRect(), off = bottom > nav.getBoundingClientRect().bottom && top < innerHeight; small.forEach(link => link.classList.toggle('off', off)); };
+    // 그 단추들이 위로 지나간 뒤에는 왼쪽 위의 만든 곳 이름을 ‘↑ 바탕화면 캘린더’로 바꾼다. 누르면 맨 위로 간다.
+    let back = -9999;
+    const look = () => {
+      const { top, bottom } = pair.getBoundingClientRect(), edge = nav.getBoundingClientRect().bottom, down = bottom <= edge;
+      small.forEach(link => link.classList.toggle('off', !down && top < innerHeight));
+      if (!down && nav.classList.contains('down')) back = performance.now();
+      nav.classList.toggle('down', down);
+    };
+    // 올라가는 동안 한 번 더 누르면 그사이 바뀐 이름이 눌려 홈페이지로 넘어간다. 바뀌고 1초 동안은 넘어가지 않게 한다.
+    nav.querySelector('.maker').addEventListener('click', event => { if (performance.now() - back < 1000) event.preventDefault(); });
     look(); addEventListener('scroll', look, { passive: true }); addEventListener('resize', look);
 
     // 글꼴이 늦게 오면 글의 줄 수가 바뀌어 자리가 밀린다. 다 온 뒤에 메뉴를 다시 보고,
